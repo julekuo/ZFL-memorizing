@@ -27,13 +27,13 @@
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --fs:21px;
   /* five colours for the neighbouring paragraphs */
-  --c-ochre:#9c4a3a;--c-gray:#7b847f;--c-blue:#3b6aa8;--c-green:#3c8459;--c-brown:#93662c;--c-plum:#94466a;
+  --c-ochre:#9c4a3a;--lc1:#8e1b1b;--lc2:#e03a3a;--lc3:#f0861f;--lc4:#d1ab00;--lc5:#3c9a4b;--lc6:#14a3a3;--lc7:#2f6fd6;--lc8:#8b52cc;--lc9:#4a2a85;--c-gray:#7b847f;--c-blue:#3b6aa8;--c-green:#3c8459;--c-brown:#93662c;--c-plum:#94466a;
   --ctx:var(--c-gray);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121614;--surface:#1a1f1c;--ink:#e6e9e3;--mute:#98a29c;--line:#2b322e;--accent:#d9a443;--accent-ink:#1a1408;--done:#5cc28e;--redo:#ee9156;--chip:#232a26;--mask:#38413c;--c-ochre:#e08a72;--c-gray:#8f9893;--c-blue:#86aee6;--c-green:#7cc79d;--c-brown:#d6a66a;--c-plum:#dc93b6;color-scheme:dark}}
+  --bg:#121614;--surface:#1a1f1c;--ink:#e6e9e3;--mute:#98a29c;--line:#2b322e;--accent:#d9a443;--accent-ink:#1a1408;--done:#5cc28e;--redo:#ee9156;--chip:#232a26;--mask:#38413c;--c-ochre:#e08a72;--lc1:#c24a4a;--lc2:#ff6b5e;--lc3:#ffa040;--lc4:#f2d046;--lc5:#5cc66b;--lc6:#3cd0d0;--lc7:#6aa2ff;--lc8:#b88cf0;--lc9:#8c6bd1;--c-gray:#8f9893;--c-blue:#86aee6;--c-green:#7cc79d;--c-brown:#d6a66a;--c-plum:#dc93b6;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#121614;--surface:#1a1f1c;--ink:#e6e9e3;--mute:#98a29c;--line:#2b322e;--accent:#d9a443;--accent-ink:#1a1408;--done:#5cc28e;--redo:#ee9156;--chip:#232a26;--mask:#38413c;--c-ochre:#e08a72;--c-gray:#8f9893;--c-blue:#86aee6;--c-green:#7cc79d;--c-brown:#d6a66a;--c-plum:#dc93b6;color-scheme:dark}
+  --bg:#121614;--surface:#1a1f1c;--ink:#e6e9e3;--mute:#98a29c;--line:#2b322e;--accent:#d9a443;--accent-ink:#1a1408;--done:#5cc28e;--redo:#ee9156;--chip:#232a26;--mask:#38413c;--c-ochre:#e08a72;--lc1:#c24a4a;--lc2:#ff6b5e;--lc3:#ffa040;--lc4:#f2d046;--lc5:#5cc66b;--lc6:#3cd0d0;--lc7:#6aa2ff;--lc8:#b88cf0;--lc9:#8c6bd1;--c-gray:#8f9893;--c-blue:#86aee6;--c-green:#7cc79d;--c-brown:#d6a66a;--c-plum:#dc93b6;color-scheme:dark}
 [hidden]{display:none!important}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -74,6 +74,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #text{font-family:var(--tf,var(--serif));font-weight:var(--tw,400);font-size:var(--fs);line-height:var(--lh,1.95);letter-spacing:.04em;margin:0;text-align:justify;text-indent:2em}
 #text .s{border-radius:4px;transition:background .15s,color .15s}
 .ver{text-align:center;color:var(--mute);font-size:12px;margin:14px 0 24px;font-variant-numeric:tabular-nums}
+.cblock{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.cblock h4{margin:0 0 8px;font-size:15px}
+.cctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cseg{display:flex;background:var(--chip);border-radius:9px;padding:2px;flex:1 1 auto}
+.cseg button{flex:1;height:34px;border-radius:7px;font-size:13px;color:var(--mute);white-space:nowrap;padding:0 6px}
+.cseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.csvg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.csvg text{fill:var(--mute);font-size:10px;font-family:var(--sans)}
+.csvg .gl{stroke:var(--line);stroke-width:1}
+.csvg .cr{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.cpanel{margin-top:8px;padding:8px 8px;border-radius:10px;background:var(--chip);font-size:13px;font-variant-numeric:tabular-nums}
+.cpanel .ct{font-weight:700;margin-bottom:4px}
+.cpanel .rows{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.cpanel .rows.one{grid-template-columns:1fr}
+.cpanel button.row{display:flex;align-items:center;gap:4px;min-width:0;min-height:28px;text-align:left;font-size:13px;color:var(--ink)}
+.cpanel button.row i{flex:none;width:10px;height:10px;border-radius:50%}
+.cpanel button.row span{margin-left:auto;color:var(--ink);font-size:11px;white-space:nowrap}
+.cpanel button.row b{white-space:nowrap;flex:none}
+.cpanel button.row.off{opacity:.35}
+.cnote{color:var(--mute);font-size:12px;margin:6px 0 0}
 .fc{font-weight:inherit}
 :root[data-fcb] #text .fc{font-weight:900}
 .hintbar{flex:none;max-height:26vh;overflow-y:auto;display:flex;gap:8px;align-items:flex-start;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line);background:var(--chip);color:var(--hc);font-family:var(--sans);font-size:15px;line-height:1.7;letter-spacing:.02em;font-weight:500}
@@ -99,7 +119,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .nav .ok{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:18px}
 .nav .ok.again{background:var(--done);color:var(--accent-ink)}
 .nav button:disabled{opacity:.35}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
 .tabs button{height:50px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tabs button svg{width:20px;height:20px}
 .tabs button[aria-current="page"]{color:var(--accent);font-weight:700}
@@ -208,6 +228,7 @@ textarea#bk{width:100%;min-height:120px;font-size:12px;border:1px solid var(--li
 
   <section class="view gut" id="toc" hidden></section>
   <section class="view gut" id="stats" hidden></section>
+  <section class="view gut" id="charts" hidden></section>
   <section class="view gut" id="set" hidden></section>
 
   <footer class="dock">
@@ -228,6 +249,7 @@ textarea#bk{width:100%;min-height:120px;font-size:12px;border:1px solid var(--li
       <button data-v="read" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z"/></svg>背誦</button>
       <button data-v="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</button>
       <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>紀錄</button>
+      <button data-v="charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 15l5-5 4 3 7-8"/></svg>圖表</button>
       <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>設定</button>
     </nav>
   </footer>
@@ -580,10 +602,10 @@ let view='read';
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){
   view=v; $('toast').hidden=true;
-  ['read','toc','stats','set'].forEach(x=>$(x).hidden=x!==v);
+  ['read','toc','stats','charts','set'].forEach(x=>$(x).hidden=x!==v);
   $('readDock').hidden=v!=='read'; $('top').hidden=v!=='read'; if(v!=='read') $('hintBar').hidden=true;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
-  if(v==='toc') renderToc(); if(v==='stats') renderStats(); if(v==='set') renderSet(); if(v==='read') renderRead();
+  if(v==='toc') renderToc(); if(v==='stats') renderStats(); if(v==='charts') renderCharts(); if(v==='set') renderSet(); if(v==='read') renderRead();
 }
 function render(){ if(view==='read')renderRead(); else show(view); }
 
@@ -629,6 +651,93 @@ function renderToc(){
 }
 
 // ---------- stats ----------
+// ---------- charts ----------
+const RANGES=[['1m','1個月'],['3m','3個月'],['6m','半年'],['1y','1年']];
+const CHN=['第一講','第二講','第三講','第四講','第五講','第六講','第七講','第八講','第九講'];
+const dstr=d=>d.toLocaleDateString('sv-SE');
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+const WK=['日','一','二','三','四','五','六'];
+function chartBuckets(r){
+  const today=day(Date.now()), out=[]; let prev;
+  if(r==='1m'||r==='3m'){ const n=r==='1m'?30:90; prev=addDays(today,-n);
+    for(let i=n-1;i>=0;i--){const e=addDays(today,-i); out.push({end:e,lab:e.slice(5).replace('-','/'),tip:e+'（週'+WK[new Date(e+'T12:00:00').getDay()]+'）'})} }
+  else if(r==='6m'){ const n=26; prev=addDays(today,-n*7);
+    for(let i=n-1;i>=0;i--){const e=addDays(today,-i*7),s=addDays(e,-6); out.push({end:e,lab:e.slice(5).replace('-','/'),tip:s.slice(5).replace('-','/')+' – '+e.slice(5).replace('-','/')+'（一週）'})} }
+  else { const d=new Date(today+'T12:00:00'); const ms=[]; for(let i=11;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1,12); ms.push([x.getFullYear(),x.getMonth()])}
+    const lastOf=(y,m)=>dstr(new Date(y,m+1,0,12)); prev=lastOf(ms[0][0],ms[0][1]-1);
+    ms.forEach(([y,m])=>{const e=lastOf(y,m); out.push({end:e>today?today:e,lab:String(y).slice(2)+'/'+String(m+1).padStart(2,'0'),tip:y+'年'+(m+1)+'月'})}); }
+  return {prev,b:out};
+}
+function chartData(r){
+  const E=allEntries(), {prev,b}=chartBuckets(r);
+  const state=new Uint8Array(TOTAL), cnt=new Array(10).fill(0), seen=new Set(); let ptr=0, pe=prev;
+  const rows=b.map(x=>{
+    const neu=new Array(10).fill(0);
+    while(ptr<E.length&&day(E[ptr].t)<=x.end){
+      const e=E[ptr++], i=IDX[e.pid], p=P[i], d=day(e.t), now=e.k===1?1:0;
+      if(state[i]!==now){cnt[p.lec]+=now-state[i]; state[i]=now}
+      if(now&&d>pe){const key=d+'|'+e.pid; if(!seen.has(key)){seen.add(key); neu[p.lec]++}}
+    }
+    pe=x.end;
+    const tot=cnt.reduce((a,c)=>a+c,0), ntot=neu.reduce((a,c)=>a+c,0);
+    return Object.assign({},x,{cnt:cnt.slice(),tot,neu,ntot});
+  });
+  return rows;
+}
+function niceMax(v){ if(v<=5) return 5; const p=Math.pow(10,Math.floor(Math.log10(v))); for(const m of [1,2,5,10]) if(v<=m*p) return m*p; return v }
+const chartCfg=()=>{ const m=S.meta; m.ch=m.ch||{}; m.ch.a=Object.assign({m:'lec',r:'3m'},m.ch.a); m.ch.b=Object.assign({m:'lec',r:'1m'},m.ch.b); return m.ch };
+function drawChart(host,key,kind){
+  const cfg=chartCfg()[key], data=chartData(cfg.r), N=data.length;
+  const W=360,H=210,pl=36,pr=10,pt=10,pb=26,pw=W-pl-pr,ph=H-pt-pb;
+  const lec=cfg.m==='lec';
+  const series=lec?CHN.map((n,i)=>({n,col:`var(--lc${i+1})`,get:d=>kind==='pct'?d.cnt[i+1]/(LECS[i+1].last-LECS[i+1].first+1)*100:d.neu[i+1],txt:d=>kind==='pct'?`${(d.cnt[i+1]/(LECS[i+1].last-LECS[i+1].first+1)*100).toFixed(1)}%（${d.cnt[i+1]}/${LECS[i+1].last-LECS[i+1].first+1}）`:`${d.neu[i+1]} 段`}))
+    :[{n:'整本法',col:'var(--accent)',get:d=>kind==='pct'?d.tot/TOTAL*100:d.ntot,txt:d=>kind==='pct'?`${(d.tot/TOTAL*100).toFixed(1)}%（${d.tot}/${TOTAL}）`:`${d.ntot} 段`}];
+  host._off=host._off||{}; const off=host._off;
+  const vis=series.filter(s=>!off[s.n]);
+  let ymax=100; if(kind==='new'){ let m=0; vis.forEach(s=>data.forEach(d=>{m=Math.max(m,s.get(d))})); ymax=Math.max(4,Math.ceil(m/4)*4) }
+  const X=i=>pl+(N<2?pw/2:i*pw/(N-1)), Y=v=>pt+ph-(v/ymax)*ph;
+  let sel=host._sel!=null&&host._sel<N?host._sel:N-1;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('class','csvg'); svg.setAttribute('role','img'); svg.setAttribute('aria-label',kind==='pct'?'累計進度折線圖':'每日新背段數折線圖');
+  let g=''; const ticks=kind==='pct'?[0,25,50,75,100]:[0,1,2,3,4].map(i=>ymax*i/4);
+  ticks.forEach(v=>{g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${pl-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${kind==='pct'?v+'%':(Number.isInteger(v)?v:v.toFixed(1))}</text>`});
+  const nl=Math.min(5,N); for(let k=0;k<nl;k++){const i=nl===1?0:Math.round(k*(N-1)/(nl-1)); g+=`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${k===0?'start':k===nl-1?'end':'middle'}">${data[i].lab}</text>`}
+  vis.forEach(s=>{const pts=data.map((d,i)=>`${X(i).toFixed(1)},${Y(s.get(d)).toFixed(1)}`).join(' ');
+    g+=`<polyline fill="none" stroke="${s.col}" stroke-width="${lec?1.8:2.4}" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>`;
+    if(N<=31) data.forEach((d,i)=>{ if(i===sel) return; g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(s.get(d)).toFixed(1)}" r="1.6" fill="${s.col}"/>` });});
+  g+=`<g id="sel"></g><rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const panel=document.createElement('div'); panel.className='cpanel';
+  const upd=()=>{
+    const d=data[sel], sg=svg.querySelector('#sel');
+    sg.innerHTML=`<line class="cr" x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="${pt}" y2="${pt+ph}"/>`+vis.map(s=>`<circle cx="${X(sel).toFixed(1)}" cy="${Y(s.get(d)).toFixed(1)}" r="3.6" fill="${s.col}" stroke="var(--surface)" stroke-width="1.5"/>`).join('');
+    panel.innerHTML=`<div class="ct"></div><div class="rows${lec?'':' one'}"></div>`;
+    panel.querySelector('.ct').textContent=d.tip+(kind==='new'&&cfg.r==='6m'?'・當週新背':kind==='new'&&cfg.r==='1y'?'・當月新背':kind==='new'?'・當日新背':'・累計進度');
+    const rows=panel.querySelector('.rows');
+    series.forEach(s=>{const b=document.createElement('button'); b.className='row'+(off[s.n]?' off':''); b.type='button'; b.innerHTML='<i></i><b style="font-weight:500"></b><span></span>'; b.querySelector('i').style.background=s.col; b.querySelector('b').textContent=s.n; b.querySelector('span').textContent=s.txt(d);
+      b.onclick=()=>{ if(!lec) return; off[s.n]=!off[s.n]; if(series.every(x=>off[x.n])) off[s.n]=false; host._sel=sel; build(); };
+      rows.appendChild(b)});
+  };
+  const pick=ev=>{const r=svg.getBoundingClientRect(); const x=(ev.clientX-r.left)/r.width*W; const i=N<2?0:Math.round((x-pl)/pw*(N-1)); sel=Math.max(0,Math.min(N-1,i)); host._sel=sel; upd()};
+  svg.addEventListener('pointerdown',pick); svg.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'||e.pointerType==='pen') pick(e)});
+  const build=()=>drawChart(host,key,kind);
+  host.textContent=''; host.append(svg,panel); upd();
+}
+function renderCharts(){
+  const el=$('charts'); el.textContent='';
+  const C=chartCfg(); const save=()=>{metaDirty=true;S.meta.updated=Date.now();schedule()};
+  const defs=[['a','pct','累計進度（%）','已打勾背會的段數 ÷ 總段數，按日期累計。'],['b','new','每日新背段數','當天打勾背會的段數；半年以週、1年以月加總。']];
+  defs.forEach(([key,kind,title,note])=>{
+    const blk=document.createElement('div'); blk.className='cblock';
+    blk.innerHTML=`<h4></h4><div class="cctl"><div class="cseg" data-g="m"></div><div class="cseg" data-g="r"></div></div><div class="chost"></div><p class="cnote"></p>`;
+    blk.querySelector('h4').textContent=title; blk.querySelector('.cnote').textContent=note+(key==='a'?'':'');
+    const host=blk.querySelector('.chost');
+    const seg=(g,opts)=>{const box=blk.querySelector(`[data-g=${g}]`); opts.forEach(([v,n])=>{const b=document.createElement('button'); b.type='button'; b.textContent=n; b.setAttribute('aria-pressed',String(C[key][g]===v)); b.onclick=()=>{C[key][g]=v; host._sel=null; save(); box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); drawChart(host,key,kind)}; box.appendChild(b)})};
+    seg('m',[['lec','按每講'],['all','按整本法']]); seg('r',RANGES);
+    el.appendChild(blk); drawChart(host,key,kind);
+  });
+  const n=document.createElement('p'); n.className='cnote'; n.textContent=`以第 ${S.meta.pass} 遍的紀錄計算。按一下或左右滑動圖表可查看當天數據；「按每講」時，點下方各講名稱可顯示或隱藏該條線。「按整本法」含論語。`;
+  el.appendChild(n);
+}
 function renderStats(){
   const el=$('stats'); el.textContent='';
   const E=allEntries(); const today=day(Date.now()); const yd=day(Date.now()-864e5);
@@ -702,7 +811,7 @@ function renderSet(){
   <textarea id="bk" hidden readonly></textarea>
   <p class="sync" id="syncState"></p>
   <div class="brand"><img alt="背法" src="${document.querySelector('link[rel=icon]').href}"><div><b>轉法輪背法</b><small>經文：《轉法輪》論語及第一至九講，共 ${TOTAL} 段；頁碼依 2015 年版原書。隸書字型：教育部隸書。</small></div></div>
-  <p class="ver">版本 V-20261029：05bf37cb69</p>`;
+  <p class="ver">版本 V-20261115：397dcbd3a5</p>`;
   syncLabel();
   const touch=()=>{metaDirty=true;m.updated=Date.now();schedule()};
   $('faceSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.face=b.dataset.k;applyLook();touch();
